@@ -1,6 +1,10 @@
 # MACAIA
 **Mac AI Assistant with System Control**
 
+[![CI](https://github.com/Silence91169/MACAIA/actions/workflows/ci.yml/badge.svg)](https://github.com/Silence91169/MACAIA/actions/workflows/ci.yml)
+
+> **Status:** early prototype. Today it is a terminal chat loop where a local Llama 3 model (via Ollama) can open or quit macOS apps. Voice, GUI and memory below are planned.
+
 MACAIA is a locally running AI-powered assistant designed to act as an intelligent operating layer on macOS.
 
 ## 🚀 Features (Planned)
@@ -70,3 +74,32 @@ Phase 6 – Multi-device Expansion
 
 ## 👨‍💻 Creator
 Shitanshu
+
+---
+
+## Safety model
+
+The LLM decides *which* tool to call, but it never writes commands:
+
+- App names from model output must match a strict allow-pattern before any system call.
+- Names are passed as process arguments (`open -a <name>`, `osascript ... <name>`), never interpolated into shell or AppleScript source.
+- Closing an app asks it to quit gracefully; there is no `pkill` pattern matching that a bad model output could widen to unrelated processes.
+
+## Run
+
+```bash
+ollama pull llama3 && ollama serve   # in another terminal
+pip install -r requirements.txt
+python app.py
+```
+
+## Tests
+
+```bash
+pip install pytest requests
+pytest -q   # 22 tests, no Ollama or macOS needed
+```
+
+## License
+
+[MIT](LICENSE)

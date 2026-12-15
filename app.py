@@ -34,7 +34,8 @@ def ask_ollama(prompt):
             "model": MODEL,
             "prompt": full_prompt,
             "stream": False
-        }
+        },
+        timeout=120,
     )
 
     if response.status_code == 200:
@@ -46,10 +47,10 @@ def extract_json(text):
     start = text.find("{")
     end = text.rfind("}") + 1
 
-    if start != -1 and end != -1:
+    if start != -1 and end > start:
         try:
             return json.loads(text[start:end])
-        except:
+        except json.JSONDecodeError:
             return None
     return None
 
